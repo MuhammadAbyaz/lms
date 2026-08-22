@@ -18,7 +18,6 @@ export type SessionUser = {
   lastName: string
   email: string
   role: 'student' | 'instructor' | 'admin'
-  emailVerifiedAt: Date | null
 }
 
 export async function createUserSession(userId: string): Promise<void> {
@@ -68,7 +67,6 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     lastName: user.lastName,
     email: user.email,
     role: user.role,
-    emailVerifiedAt: user.emailVerifiedAt,
   }
 }
 
