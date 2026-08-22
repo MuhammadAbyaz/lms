@@ -54,6 +54,21 @@ export default function Header() {
         </div>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <Link
+            to="/login"
+            className="nav-link hidden sm:inline-flex"
+            activeProps={{
+              className: 'nav-link is-active hidden sm:inline-flex',
+            }}
+          >
+            Log in
+          </Link>
+          <Link
+            to="/signup"
+            className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] no-underline transition hover:bg-[var(--link-bg-hover)]"
+          >
+            Sign up
+          </Link>
           <a
             href="https://x.com/tan_stack"
             target="_blank"
