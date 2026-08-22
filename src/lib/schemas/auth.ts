@@ -23,12 +23,6 @@ export const loginSchema = z.object({
 
 export type LoginInput = z.infer<typeof loginSchema>
 
-export const verifyEmailSchema = z.object({
-  token: z.string().min(1, 'Verification token is required'),
-})
-
-export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>
-
 export const requestPasswordResetSchema = z.object({
   email: z.string().trim().toLowerCase().email('Enter a valid email address'),
 })

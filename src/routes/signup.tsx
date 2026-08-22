@@ -53,10 +53,14 @@ function SignupPage() {
     return (
       <main className="page-wrap py-14">
         <section className="demo-panel demo-center mx-auto max-w-md text-center">
-          <h1 className="demo-title mb-3 text-2xl">Check your inbox</h1>
+          <h1 className="demo-title mb-3 text-2xl">Account created</h1>
           <p className="demo-muted m-0">
-            We&apos;ve sent a verification link to <strong>{form.email}</strong>
-            . Click it to activate your account, then log in.
+            Your account is ready. You can log in now.
+          </p>
+          <p className="demo-muted mt-4">
+            <Link to="/login" className="font-semibold">
+              Log in
+            </Link>
           </p>
         </section>
       </main>
