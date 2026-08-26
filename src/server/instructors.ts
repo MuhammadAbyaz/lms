@@ -103,6 +103,21 @@ export const getInstructors = createServerFn({ method: 'GET' })
     return { instructors, total, limit, offset }
   })
 
+export const getInstructor = createServerFn({ method: 'GET' })
+  .validator((data: { actorId: number; instructorId: number }) => data)
+  .handler(async ({ data }) => {
+    await requireRole(data.actorId, ['admin'])
+
+    const instructor = await db.query.users.findFirst({
+      where: and(eq(users.id, data.instructorId), eq(users.role, 'instructor')),
+      columns: instructorColumns,
+    })
+    if (!instructor) {
+      throw new Error('Instructor not found')
+    }
+    return instructor
+  })
+
 // Public, unauthenticated lookup for student-facing course detail pages (AC-2.4).
 export const getPublicInstructor = createServerFn({ method: 'GET' })
   .validator((data: { instructorId: number }) => data)
