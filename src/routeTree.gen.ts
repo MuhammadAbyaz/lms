@@ -11,7 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as DemoDrizzleRouteImport } from './routes/demo/drizzle'
+import { Route as InstructorCoursesIndexRouteImport } from './routes/instructor/courses/index'
+import { Route as InstructorCoursesNewRouteImport } from './routes/instructor/courses/new'
+import { Route as InstructorCoursesCourseIdEditRouteImport } from './routes/instructor/courses/$courseId/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +27,99 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoursesIndexRoute = CoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoDrizzleRoute = DemoDrizzleRouteImport.update({
   id: '/demo/drizzle',
   path: '/demo/drizzle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstructorCoursesIndexRoute = InstructorCoursesIndexRouteImport.update({
+  id: '/instructor/courses/',
+  path: '/instructor/courses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstructorCoursesNewRoute = InstructorCoursesNewRouteImport.update({
+  id: '/instructor/courses/new',
+  path: '/instructor/courses/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstructorCoursesCourseIdEditRoute =
+  InstructorCoursesCourseIdEditRouteImport.update({
+    id: '/instructor/courses/$courseId/edit',
+    path: '/instructor/courses/$courseId/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/instructor/courses/new': typeof InstructorCoursesNewRoute
+  '/instructor/courses/': typeof InstructorCoursesIndexRoute
+  '/instructor/courses/$courseId/edit': typeof InstructorCoursesCourseIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
+  '/courses': typeof CoursesIndexRoute
+  '/instructor/courses/new': typeof InstructorCoursesNewRoute
+  '/instructor/courses': typeof InstructorCoursesIndexRoute
+  '/instructor/courses/$courseId/edit': typeof InstructorCoursesCourseIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/instructor/courses/new': typeof InstructorCoursesNewRoute
+  '/instructor/courses/': typeof InstructorCoursesIndexRoute
+  '/instructor/courses/$courseId/edit': typeof InstructorCoursesCourseIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/demo/drizzle'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/demo/drizzle'
+    | '/courses/'
+    | '/instructor/courses/new'
+    | '/instructor/courses/'
+    | '/instructor/courses/$courseId/edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/demo/drizzle'
-  id: '__root__' | '/' | '/about' | '/demo/drizzle'
+  to:
+    | '/'
+    | '/about'
+    | '/demo/drizzle'
+    | '/courses'
+    | '/instructor/courses/new'
+    | '/instructor/courses'
+    | '/instructor/courses/$courseId/edit'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/demo/drizzle'
+    | '/courses/'
+    | '/instructor/courses/new'
+    | '/instructor/courses/'
+    | '/instructor/courses/$courseId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   DemoDrizzleRoute: typeof DemoDrizzleRoute
+  CoursesIndexRoute: typeof CoursesIndexRoute
+  InstructorCoursesNewRoute: typeof InstructorCoursesNewRoute
+  InstructorCoursesIndexRoute: typeof InstructorCoursesIndexRoute
+  InstructorCoursesCourseIdEditRoute: typeof InstructorCoursesCourseIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +138,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/courses/': {
+      id: '/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof CoursesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/drizzle': {
       id: '/demo/drizzle'
       path: '/demo/drizzle'
       fullPath: '/demo/drizzle'
       preLoaderRoute: typeof DemoDrizzleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instructor/courses/': {
+      id: '/instructor/courses/'
+      path: '/instructor/courses'
+      fullPath: '/instructor/courses/'
+      preLoaderRoute: typeof InstructorCoursesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instructor/courses/new': {
+      id: '/instructor/courses/new'
+      path: '/instructor/courses/new'
+      fullPath: '/instructor/courses/new'
+      preLoaderRoute: typeof InstructorCoursesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instructor/courses/$courseId/edit': {
+      id: '/instructor/courses/$courseId/edit'
+      path: '/instructor/courses/$courseId/edit'
+      fullPath: '/instructor/courses/$courseId/edit'
+      preLoaderRoute: typeof InstructorCoursesCourseIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -89,6 +180,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   DemoDrizzleRoute: DemoDrizzleRoute,
+  CoursesIndexRoute: CoursesIndexRoute,
+  InstructorCoursesNewRoute: InstructorCoursesNewRoute,
+  InstructorCoursesIndexRoute: InstructorCoursesIndexRoute,
+  InstructorCoursesCourseIdEditRoute: InstructorCoursesCourseIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
