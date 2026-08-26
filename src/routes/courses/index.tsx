@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { listPublishedCourses } from '#/lib/course-functions'
 
@@ -70,19 +70,28 @@ function CourseCatalogPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCourses.map((course) => (
-            <article key={course.id} className="demo-card flex flex-col gap-3">
+            <Link
+              key={course.id}
+              to="/courses/$courseId"
+              params={{ courseId: String(course.id) }}
+              className="demo-card flex flex-col gap-3 no-underline"
+            >
               <div className="flex items-start justify-between gap-2">
                 <h2 className="demo-section-title">{course.title}</h2>
-                <span className="demo-pill whitespace-nowrap">{course.category}</span>
+                <span className="demo-pill whitespace-nowrap">
+                  {course.category}
+                </span>
               </div>
-              <p className="demo-muted line-clamp-3 text-sm">{course.description}</p>
+              <p className="demo-muted line-clamp-3 text-sm">
+                {course.description}
+              </p>
               <div className="mt-auto flex items-center justify-between pt-2 text-sm">
                 <span className="demo-muted">By {course.instructorName}</span>
                 <span className="font-semibold text-[var(--sea-ink)]">
                   ${Number(course.price).toFixed(2)}
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       )}
